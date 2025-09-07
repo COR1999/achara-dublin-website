@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Instagram images (add real images when ready)
+/public/images/achara-*.jpg
+/public/images/achara-*.png
+
+# IDE
+.vscode/
+.idea/
