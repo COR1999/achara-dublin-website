@@ -1,11 +1,14 @@
 'use client';
 
 import Image from 'next/image';
+import Section, { SectionHeader } from '@/components/ui/Section';
+import Button from '@/components/ui/Button';
+import InfoCard from '@/components/ui/InfoCard';
+import { aboutHighlights } from '@/data/siteData';
 
 export default function About() {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-6xl mx-auto px-4">
+    <Section background="white" size="lg">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
@@ -22,27 +25,28 @@ export default function About() {
                 12 hour night train to Surat Thani.
               </p>
               <div className="pt-4">
-                <a
+                <Button
                   href="/about"
-                  className="inline-flex items-center text-yellow-600 font-semibold hover:text-yellow-700 transition-colors duration-300"
+                  variant="outline"
+                  className="text-yellow-600 border-yellow-600 hover:bg-yellow-600"
                 >
                   Read our full story
-                  <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 ml-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </a>
+                </Button>
               </div>
             </div>
             
             <div className="mt-8 grid grid-cols-2 gap-6">
-              <div className="text-center p-6 bg-gray-50 rounded-lg">
-                <div className="text-2xl font-bold text-yellow-600 mb-2">Fresh Daily</div>
-                <div className="text-sm text-gray-600">Ingredients sourced locally</div>
-              </div>
-              <div className="text-center p-6 bg-gray-50 rounded-lg">
-                <div className="text-2xl font-bold text-yellow-600 mb-2">Charcoal Grilled</div>
-                <div className="text-sm text-gray-600">Traditional cooking methods</div>
-              </div>
+              {aboutHighlights.map((highlight, index) => (
+                <InfoCard
+                  key={index}
+                  title={<span className="text-yellow-600">{highlight.title}</span>}
+                  description={highlight.description}
+                  variant="highlight"
+                />
+              ))}
             </div>
           </div>
           
@@ -57,7 +61,6 @@ export default function About() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg" />
           </div>
         </div>
-      </div>
-    </section>
+    </Section>
   );
 }

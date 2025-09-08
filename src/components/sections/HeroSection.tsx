@@ -1,4 +1,5 @@
-import Link from 'next/link';
+import Button from '@/components/ui/Button';
+import { heroStats } from '@/data/siteData';
 
 export default function HeroSection() {
   return (
@@ -24,33 +25,29 @@ export default function HeroSection() {
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link 
+          <Button 
             href="/reservations"
-            className="bg-yellow-400 text-black px-8 py-4 text-lg font-semibold rounded-lg hover:bg-yellow-300 transition-colors duration-300"
+            size="lg"
           >
             Book with OpenTable
-          </Link>
-          <Link 
+          </Button>
+          <Button 
             href="/menu"
-            className="border-2 border-white text-white px-8 py-4 text-lg font-semibold rounded-lg hover:bg-white hover:text-black transition-all duration-300"
+            variant="outline"
+            size="lg"
+            className="text-white border-white hover:text-black"
           >
             View Menu
-          </Link>
+          </Button>
         </div>
 
         <div className="mt-16 grid grid-cols-3 gap-8 text-center">
-          <div>
-            <div className="text-3xl font-bold">2024</div>
-            <div className="text-sm text-gray-300">Restaurant of the Year</div>
-          </div>
-          <div>
-            <div className="text-3xl font-bold">4.5★</div>
-            <div className="text-sm text-gray-300">OpenTable Rating</div>
-          </div>
-          <div>
-            <div className="text-3xl font-bold">100%</div>
-            <div className="text-sm text-gray-300">Fresh Ingredients</div>
-          </div>
+          {heroStats.map((stat, index) => (
+            <div key={index}>
+              <div className="text-3xl font-bold text-white">{stat.value}</div>
+              <div className="text-sm text-gray-300">{stat.label}</div>
+            </div>
+          ))}
         </div>
       </div>
       
