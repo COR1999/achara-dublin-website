@@ -1,16 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 
 export default function MenuPage() {
   const [selectedMenu, setSelectedMenu] = useState<string | null>(null);
 
   const openMenuModal = (menuType: string) => {
     setSelectedMenu(menuType);
-  };
-
-  const closeMenuModal = () => {
-    setSelectedMenu(null);
   };
 
   const getMenuPdf = (menuType: string) => {
@@ -105,7 +102,7 @@ export default function MenuPage() {
               </div>
               <div className="p-6">
                 {isImageFile(selectedMenu) ? (
-                  <img
+                  <Image
                     src={getMenuPdf(selectedMenu)}
                     alt={getMenuTitle(selectedMenu)}
                     className="w-full max-w-2xl mx-auto rounded shadow-lg"

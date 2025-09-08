@@ -104,7 +104,7 @@ export default function ReservationsPage() {
                   ✉️ Email Us
                 </h3>
                 <p className="text-gray-600 mb-4">
-                  Send us your reservation details and we'll confirm availability
+                  Send us your reservation details and we&apos;ll confirm availability
                 </p>
                 <a
                   href="mailto:reservations@achara.ie"

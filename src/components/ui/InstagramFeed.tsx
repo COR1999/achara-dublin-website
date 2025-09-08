@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 interface InstagramPost {
   id: string;
@@ -18,18 +19,8 @@ interface InstagramFeedProps {
   className?: string;
 }
 
-export default function InstagramFeed({ 
-  accessToken,
-  userId,
-  limit = 6,
-  className = ""
-}: InstagramFeedProps) {
-  const [posts, setPosts] = useState<InstagramPost[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  // Sample Instagram images from @acharadublin (you'll replace these with actual API calls)
-  const samplePosts = [
+// Sample Instagram images from @acharadublin (you'll replace these with actual API calls)
+const samplePosts = [
     {
       id: '1',
       media_url: '/images/achara-1.jpg',
@@ -78,7 +69,17 @@ export default function InstagramFeed({
       permalink: 'https://instagram.com/p/sample6',
       timestamp: '2024-01-10T17:30:00.000Z'
     }
-  ];
+];
+
+export default function InstagramFeed({ 
+  accessToken,
+  userId,
+  limit = 6,
+  className = ""
+}: InstagramFeedProps) {
+  const [posts, setPosts] = useState<InstagramPost[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchInstagramPosts = async () => {
@@ -90,7 +91,7 @@ export default function InstagramFeed({
           );
           const data = await response.json();
           setPosts(data.data || []);
-        } catch (err) {
+        } catch {
           setError('Failed to load Instagram posts');
           setPosts(samplePosts.slice(0, limit));
         }
@@ -140,21 +141,12 @@ export default function InstagramFeed({
             rel="noopener noreferrer"
             className="group relative aspect-square overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300"
           >
-            <img
+            <Image
               src={post.media_url}
               alt={post.caption?.split('#')[0] || 'Instagram post'}
+              width={400}
+              height={400}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.src = `data:image/svg+xml;base64,${btoa(
-                  `<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="400" height="400" fill="#FFF7ED"/>
-                    <circle cx="200" cy="150" r="40" fill="#FFBF00"/>
-                    <rect x="160" y="220" width="80" height="60" fill="#FFBF00"/>
-                    <text x="200" y="320" text-anchor="middle" fill="#F59600" font-size="18" font-family="Arial">Achara Food</text>
-                  </svg>`
-                )}`;
-              }}
             />
             <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
               <svg 

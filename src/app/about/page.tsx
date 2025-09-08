@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 export default function AboutPage() {
   const values = [
     {
@@ -43,8 +45,8 @@ export default function AboutPage() {
             <h2 className="text-4xl font-bold mb-6">Our Story</h2>
             <div className="space-y-6 text-lg text-gray-600">
               <p>
-                achara is a new restaurant in Dublin from the crew behind Crudo and Happy's. 
-                We've been obsessed with Thai food since our first travels across South East Asia.
+                achara is a new restaurant in Dublin from the crew behind Crudo and Happy&apos;s. 
+                We&apos;ve been obsessed with Thai food since our first travels across South East Asia.
               </p>
               <p>
                 The flavours, the price, the smell of grilled meats walking around Chiang Mai, 
@@ -58,7 +60,7 @@ export default function AboutPage() {
                 authentic dishes depending on what we can get our hands on.
               </p>
               <p>
-                Our custom made charcoal burning grill was made by Pat and Jim of Smokin' soul 
+                Our custom made charcoal burning grill was made by Pat and Jim of Smokin&apos; soul 
                 in Co. Wexford to include certain features that enable us to grill like they 
                 would in Thailand.
               </p>
@@ -66,28 +68,13 @@ export default function AboutPage() {
           </div>
           
           <div className="relative">
-            <img 
+            <Image 
               src="/images/achara-about.jpg"
               alt="Authentic Thai cuisine preparation at Achara Dublin"
+              width={500}
+              height={384}
               className="w-full h-96 object-cover rounded-lg shadow-lg"
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.style.display = 'none';
-                const fallback = target.nextElementSibling as HTMLElement;
-                if (fallback) fallback.style.display = 'flex';
-              }}
             />
-            <div 
-              className="w-full h-96 bg-gradient-to-br from-amber-900 via-orange-800 to-yellow-700 rounded-lg shadow-lg items-center justify-center hidden"
-              style={{ display: 'none' }}
-            >
-              <div className="text-center text-white">
-                <div className="text-4xl mb-4">🍽️</div>
-                <p className="text-xl font-semibold mb-2">Authentic Thai</p>
-                <p className="text-lg opacity-90">Kitchen Experience</p>
-                <p className="text-sm mt-4 opacity-70">Add achara-about.jpg to show real image</p>
-              </div>
-            </div>
           </div>
         </div>
 
