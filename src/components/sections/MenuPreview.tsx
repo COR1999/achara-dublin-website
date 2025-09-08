@@ -3,28 +3,28 @@ import Link from 'next/link';
 export default function MenuPreview() {
   const featuredDishes = [
     {
-      name: 'Grilled Lemongrass Chicken',
-      description: 'Tender chicken marinated in lemongrass, galangal, and Thai herbs, grilled over charcoal',
-      price: '€24',
-      category: 'Mains',
+      name: 'Abercorn Farm Red Kale Fritters',
+      description: 'Crispy red kale fritters with fermented chilli glaze from local Abercorn Farm',
+      price: '€8',
+      category: 'Smaller Plates',
     },
     {
-      name: 'Northern Thai Larb',
-      description: 'Traditional minced pork salad with fresh herbs, roasted rice, and lime dressing',
-      price: '€16',
-      category: 'Starters',
+      name: 'Chicken Wings',
+      description: 'Chili fish sauce caramel chicken wings, perfectly grilled with authentic Thai flavours',
+      price: '€11',
+      category: 'Smaller Plates',
     },
     {
-      name: 'Tom Yum Goong',
-      description: 'Spicy and sour prawn soup with mushrooms, tomatoes, and aromatic herbs',
+      name: 'Whole Chargrilled Seabass',
+      description: 'Grilled Glenmar Seabass served with nam jim seafood sauce',
+      price: '€25',
+      category: 'Larger Plates',
+    },
+    {
+      name: 'Wagyu Basil Chilli Beef Krapao',
+      description: 'Stir fry of McLoughlins wagyu beef mince, thai basil, chili and green beans, served with bubbly egg',
       price: '€18',
-      category: 'Soups',
-    },
-    {
-      name: 'Mango Sticky Rice',
-      description: 'Sweet coconut rice served with fresh mango and coconut cream',
-      price: '€12',
-      category: 'Desserts',
+      category: 'Larger Plates',
     },
   ];
 

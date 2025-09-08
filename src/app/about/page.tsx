@@ -29,7 +29,7 @@ export default function AboutPage() {
       <div className="bg-gray-900 text-white py-20">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-6xl font-bold mb-6">
-            About <span className="text-yellow-400">Achara</span>
+            About <span className="text-yellow-400">achara</span>
           </h1>
           <p className="text-xl text-gray-300 max-w-2xl mx-auto">
             Bringing the authentic flavors of Northern Thailand to the heart of Dublin
@@ -43,20 +43,24 @@ export default function AboutPage() {
             <h2 className="text-4xl font-bold mb-6">Our Story</h2>
             <div className="space-y-6 text-lg text-gray-600">
               <p>
-                Achara was born from a passion for sharing the rich culinary heritage of 
-                Northern Thailand with Dublin&apos;s vibrant food scene. Our name, meaning 
-                &quot;good conduct&quot; in Thai, reflects our commitment to excellence in every 
-                aspect of our restaurant.
+                achara is a new restaurant in Dublin from the crew behind Crudo and Happy's. 
+                We've been obsessed with Thai food since our first travels across South East Asia.
               </p>
               <p>
-                Founded in 2019, we have grown from a small family-run establishment to 
-                one of Dublin&apos;s most celebrated Thai restaurants, earning recognition for 
-                our authentic flavors and innovative approach to traditional cuisine.
+                The flavours, the price, the smell of grilled meats walking around Chiang Mai, 
+                the hustle and bustle of the night markets, that first pad Kra Pao after a 
+                12 hour night train to Surat Thani.
+              </p>
+              <h3 className="text-2xl font-semibold text-gray-800 pt-4">Local Produce. Thai Flavours.</h3>
+              <p>
+                The menu will change regularly as different produce will come in and out of season. 
+                With a big focus on using local sustainable suppliers, expect to see variations on 
+                authentic dishes depending on what we can get our hands on.
               </p>
               <p>
-                Our menu features dishes from Northern Thailand that are rarely found 
-                elsewhere in Ireland, prepared using time-honored techniques and the 
-                finest ingredients sourced both locally and from Thailand.
+                Our custom made charcoal burning grill was made by Pat and Jim of Smokin' soul 
+                in Co. Wexford to include certain features that enable us to grill like they 
+                would in Thailand.
               </p>
             </div>
           </div>

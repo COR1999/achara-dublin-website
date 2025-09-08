@@ -38,18 +38,14 @@ export default function HeroSection() {
           </Link>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div className="mt-16 grid grid-cols-3 gap-8 text-center">
           <div>
             <div className="text-3xl font-bold">2024</div>
             <div className="text-sm text-gray-300">Restaurant of the Year</div>
           </div>
           <div>
-            <div className="text-3xl font-bold">5★</div>
-            <div className="text-sm text-gray-300">Average Rating</div>
-          </div>
-          <div>
-            <div className="text-3xl font-bold">10+</div>
-            <div className="text-sm text-gray-300">Years Experience</div>
+            <div className="text-3xl font-bold">4.5★</div>
+            <div className="text-sm text-gray-300">OpenTable Rating</div>
           </div>
           <div>
             <div className="text-3xl font-bold">100%</div>

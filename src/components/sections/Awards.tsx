@@ -19,18 +19,20 @@ export default function Awards() {
 
   const pressQuotes = [
     {
-      quote: "Achara delivers an authentic taste of Northern Thailand that is both bold and refined.",
+      quote: "We had such a brilliant experience in Achara I couldn't recommend it highly enough - food that was some of the best we've ever had.",
+      source: "Google Reviews",
+      rating: "★★★★★",
+      link: "https://www.google.com/maps/search/achara+dublin",
+    },
+    {
+      quote: "If you want the best food, experience, service and atmosphere Achara is the place to be. Fantastic food and wonderful service.",
+      source: "OpenTable Reviews (4.5★)", 
+      rating: "★★★★★",
+      link: "https://www.opentable.ie/r/achara-dublin-2",
+    },
+    {
+      quote: "A stellar Thai-influenced new opening where everything is spot on - a totally happy place with delicious food.",
       source: "The Irish Times",
-      rating: "★★★★★",
-    },
-    {
-      quote: "A hidden gem serving some of the most exciting Thai food in Dublin.",
-      source: "Food & Wine Magazine",
-      rating: "★★★★★",
-    },
-    {
-      quote: "The charcoal-grilled dishes are a revelation - smoky, aromatic, and absolutely delicious.",
-      source: "Dublin Dining",
       rating: "★★★★★",
     },
   ];
@@ -72,8 +74,18 @@ export default function Awards() {
                 <div className="text-yellow-400 text-2xl mb-4">{review.rating}</div>
                 <blockquote className="text-gray-300 mb-4 italic">
                   &quot;{review.quote}&quot;
-                </blockquote>
-                <cite className="text-yellow-400 font-semibold">— {review.source}</cite>
+                </blockquote>                {review.link ? (
+                  <a 
+                    href={review.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-yellow-400 font-semibold hover:text-yellow-300 transition-colors duration-300"
+                  >
+                    — {review.source}
+                  </a>
+                ) : (
+                  <cite className="text-yellow-400 font-semibold">— {review.source}</cite>
+                )}
               </div>
             ))}
           </div>

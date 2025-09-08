@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Achara Restaurant - Modern Thai Cuisine",
+  title: "achara - Modern Thai Cuisine",
   description: "Experience authentic Northern Thai cuisine with modern techniques. Fresh ingredients, charcoal grilling, and exceptional flavors.",
 };
 

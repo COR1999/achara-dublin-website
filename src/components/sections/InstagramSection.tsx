@@ -9,7 +9,7 @@ export default function InstagramSection() {
             Follow Our <span className="text-yellow-600">Journey</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Get a taste of what&apos;s happening at Achara. From behind-the-scenes kitchen moments 
+            Get a taste of what&apos;s happening at achara. From behind-the-scenes kitchen moments 
             to beautifully plated dishes, follow us for daily inspiration.
           </p>
         </div>

@@ -11,7 +11,7 @@ export default function ReservationsPage() {
           </h1>
           <p className="text-xl text-gray-300 max-w-2xl mx-auto">
             Book your table for an unforgettable Northern Thai dining experience. 
-            We can&apos;t wait to welcome you to Achara.
+            We can&apos;t wait to welcome you to achara.
           </p>
         </div>
       </div>

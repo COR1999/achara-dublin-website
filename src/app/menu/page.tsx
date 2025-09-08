@@ -1,7 +1,43 @@
-import { menuData } from '@/data/menuData';
-import MenuSection from '@/components/ui/MenuSection';
+'use client';
+
+import { useState } from 'react';
 
 export default function MenuPage() {
+  const [selectedMenu, setSelectedMenu] = useState<string | null>(null);
+
+  const openMenuModal = (menuType: string) => {
+    setSelectedMenu(menuType);
+  };
+
+  const closeMenuModal = () => {
+    setSelectedMenu(null);
+  };
+
+  const getMenuPdf = (menuType: string) => {
+    const menuPaths = {
+      dinner: '/menus/acharaDinner.pdf',
+      lunch: '/menus/acharaLunch.pdf',
+      earlybird: '/menus/acharaEarlybird.pdf',
+      setmenu: '/menus/acharaSetMenu.png',
+      wine: '/menus/wineList.pdf',
+    };
+    return menuPaths[menuType as keyof typeof menuPaths];
+  };
+
+  const isImageFile = (menuType: string) => {
+    return menuType === 'setmenu';
+  };
+
+  const getMenuTitle = (menuType: string) => {
+    const titles = {
+      dinner: 'Dinner Menu',
+      lunch: 'Lunch Menu', 
+      earlybird: 'Early Bird Menu',
+      setmenu: 'Set Menu',
+      wine: 'Wine List',
+    };
+    return titles[menuType as keyof typeof titles];
+  };
   return (
     <div className="pt-16 min-h-screen bg-white">
       <div className="bg-gray-900 text-white py-20">
@@ -17,37 +53,74 @@ export default function MenuPage() {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 py-16">
-        <div className="mb-12 bg-yellow-50 rounded-lg p-6">
-          <h2 className="text-2xl font-semibold mb-4 text-center">Menu Legend</h2>
-          <div className="flex flex-wrap justify-center gap-4 text-sm">
-            <div className="flex items-center gap-2">
-              <span className="text-red-500">🌶️</span>
-              <span>Spice Level (1-4)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-green-500">🌱</span>
-              <span>Vegetarian</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-green-600">🌿</span>
-              <span>Vegan</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-blue-500">🌾</span>
-              <span>Gluten Free</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-yellow-500">⭐</span>
-              <span>Chef Special</span>
+        <div className="mb-12">
+          <div className="bg-gray-50 rounded-lg p-6">
+            <h3 className="text-xl font-semibold mb-4 text-center">Our Full Menus</h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+              <button
+                onClick={() => openMenuModal('dinner')}
+                className="bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-yellow-400 hover:shadow-md transition-all duration-300 group"
+              >
+                <div className="text-2xl mb-2">🍽️</div>
+                <div className="text-sm font-medium text-gray-700 group-hover:text-yellow-600">Dinner Menu</div>
+              </button>
+              <button
+                onClick={() => openMenuModal('lunch')}
+                className="bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-yellow-400 hover:shadow-md transition-all duration-300 group"
+              >
+                <div className="text-2xl mb-2">🌅</div>
+                <div className="text-sm font-medium text-gray-700 group-hover:text-yellow-600">Lunch Menu</div>
+              </button>
+              <button
+                onClick={() => openMenuModal('earlybird')}
+                className="bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-yellow-400 hover:shadow-md transition-all duration-300 group"
+              >
+                <div className="text-2xl mb-2">🌇</div>
+                <div className="text-sm font-medium text-gray-700 group-hover:text-yellow-600">Early Bird</div>
+              </button>
+              <button
+                onClick={() => openMenuModal('setmenu')}
+                className="bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-yellow-400 hover:shadow-md transition-all duration-300 group"
+              >
+                <div className="text-2xl mb-2">🍱</div>
+                <div className="text-sm font-medium text-gray-700 group-hover:text-yellow-600">Set Menu</div>
+              </button>
+              <button
+                onClick={() => openMenuModal('wine')}
+                className="bg-white border-2 border-gray-200 rounded-lg p-4 text-center hover:border-yellow-400 hover:shadow-md transition-all duration-300 group"
+              >
+                <div className="text-2xl mb-2">🍷</div>
+                <div className="text-sm font-medium text-gray-700 group-hover:text-yellow-600">Wine List</div>
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="space-y-16">
-          {menuData.map((section) => (
-            <MenuSection key={section.id} section={section} />
-          ))}
-        </div>
+        {/* PDF Viewer Section */}
+        {selectedMenu && (
+          <div className="mb-16">
+            <div className="bg-white border rounded-lg shadow-lg overflow-hidden">
+              <div className="bg-gray-50 px-6 py-4 border-b">
+                <h3 className="text-xl font-semibold text-center">{getMenuTitle(selectedMenu)}</h3>
+              </div>
+              <div className="p-6">
+                {isImageFile(selectedMenu) ? (
+                  <img
+                    src={getMenuPdf(selectedMenu)}
+                    alt={getMenuTitle(selectedMenu)}
+                    className="w-full max-w-2xl mx-auto rounded shadow-lg"
+                  />
+                ) : (
+                  <iframe
+                    src={getMenuPdf(selectedMenu)}
+                    className="w-full h-[800px] border-0 rounded"
+                    title={getMenuTitle(selectedMenu)}
+                  />
+                )}
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className="mt-16 bg-gray-900 text-white rounded-lg p-8 text-center">
           <h3 className="text-2xl font-semibold mb-4">Ready to Experience Authentic Thai Cuisine?</h3>
@@ -61,15 +134,10 @@ export default function MenuPage() {
             >
               Make a Reservation
             </a>
-            <a
-              href="tel:+35312345678"
-              className="border-2 border-yellow-400 text-yellow-400 px-8 py-3 rounded-lg font-semibold hover:bg-yellow-400 hover:text-black transition-all duration-300"
-            >
-              Call to Order
-            </a>
           </div>
         </div>
       </div>
+
     </div>
   );
 }

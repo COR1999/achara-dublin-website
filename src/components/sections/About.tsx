@@ -9,22 +9,27 @@ export default function About() {
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
               Our <span className="text-yellow-600">Story</span>
             </h2>
-            <div className="space-y-6 text-lg text-gray-600">
+            <div className="space-y-4 text-lg text-gray-600">
               <p>
-                Achara brings the authentic flavors of Northern Thailand to Dublin, 
-                combining traditional recipes passed down through generations with 
-                modern culinary techniques and the finest local ingredients.
+                achara is a new restaurant in Dublin from the crew behind Crudo and Happy's. 
+                We've been obsessed with Thai food since our first travels across South East Asia.
               </p>
               <p>
-                Our name &quot;Achara&quot; means &quot;good conduct&quot; in Thai, reflecting our 
-                commitment to excellence in every aspect of our restaurant - from 
-                our carefully sourced ingredients to our warm, welcoming service.
+                The flavours, the price, the smell of grilled meats walking around Chiang Mai, 
+                the hustle and bustle of the night markets, that first pad Kra Pao after a 
+                12 hour night train to Surat Thani.
               </p>
-              <p>
-                We specialize in the bold, aromatic cuisine of Northern Thailand, 
-                featuring dishes that are less familiar to Western palates but 
-                represent the true heart of Thai cooking.
-              </p>
+              <div className="pt-4">
+                <a
+                  href="/about"
+                  className="inline-flex items-center text-yellow-600 font-semibold hover:text-yellow-700 transition-colors duration-300"
+                >
+                  Read our full story
+                  <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
             </div>
             
             <div className="mt-8 grid grid-cols-2 gap-6">
